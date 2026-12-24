@@ -2,7 +2,7 @@
 
 I build **web and mobile apps** for businesses in Mexico. My projects range from offline tools for delivery drivers to interactive **3D** catalogs. I study Cybersecurity Engineering at **BUAP** and research application security through **HackerOne**.
 
-[Work](#selected-work) · [Skills](#skills) · [HackerOne](#security-research) · [Credentials](#credentials)
+[Work](#selected-work) · [Skills](#skills) · [Security](#security-research) · [Credentials](#credentials)
 
 ## Selected work
 
