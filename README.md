@@ -1,125 +1,134 @@
 # Salvador
 
-**Full-Stack Developer & Security Researcher** · Puebla, Mexico
+**Full-stack developer & security researcher**
 
-I build web and mobile apps for local businesses and research application security through **HackerOne**. I’m studying Cybersecurity Engineering at **Benemérita Universidad Autónoma de Puebla (BUAP)**.
+I build offline-first mobile apps, interactive 3D catalogs, and backend systems. I study Cybersecurity Engineering at **BUAP** in Puebla, Mexico, and research web, API, and Android security through **HackerOne**.
 
-My main languages are **TypeScript, JavaScript, and SQL**. I also use **Java** for Android integration and **Python** to generate 3D models in Blender.
+I work mainly in **TypeScript, JavaScript, and SQL**, with React, React Native, Node.js, and PostgreSQL.
 
-## Technical skills
+**This README doubles as a test suite.** [Run six examples](#run-the-cases) with Node.js, change a value in the table, and see which tests fail.
 
-| Area | What I can do |
-| --- | --- |
-| **Web** | Build responsive sites, product catalogs, and admin dashboards with **React, Next.js, and Tailwind CSS**. |
-| **Mobile** | Build Android and iOS apps with **React Native and Expo**, including QR scanning, secure storage, and file sharing. |
-| **APIs** | Develop REST APIs with **Node.js and Express** and write server-side functions with **Supabase and Deno**. |
-| **Data** | Design **PostgreSQL** schemas, transactions, and row-level security policies. Build map searches with **PostGIS**. |
-| **Offline sync** | Store changes in **SQLite or IndexedDB** and handle conflicts when devices reconnect. |
-| **Security** | Test authentication, sessions, and access control in web apps, **REST and GraphQL APIs**, and Android SDKs. |
-| **3D graphics** | Build interactive product viewers and animated scenes with **Three.js, WebGL, React Three Fiber, and GSAP**. |
-| **Testing** | Test browser flows with **Playwright** and automate database, concurrency, and recovery tests with **Docker and GitHub Actions**. |
-| **Servers** | Configure **Ubuntu Server** on Azure virtual machines, including SSH, user groups, and file permissions. |
+## 01 / Why does the blue mark lap the orange ball?
 
-## Featured projects
+![An animated bearing. The inner race turns at 120 rpm, the outer race is fixed, and the orange ball orbits at 40 rpm.](diagrams/bearing.svg)
 
-### Dicon
+**RYCSA · Interactive 3D**  
+I built a catalog with **66 industrial parts and variants**. A buyer can filter by product family, rotate the selected model, and request a quote for that exact part. The viewer loads on demand and falls back to a photo if WebGL is unavailable.
 
-*Local business directory · In development*
-
-I’m building a directory where people can find nearby businesses, check hours, and contact a branch. My work spans **PostGIS** search, the **Next.js** admin panel, and the rules that determine who can manage a listing.
+The bearing above is a separate motion study for this profile, built entirely in SVG. Watch the blue mark complete three turns while the orange ball makes one trip around the center.
 
 <details>
-<summary>Search, authorization, and concurrency tests</summary>
+<summary><strong>Why 40 rpm? And what do the black dots show?</strong></summary>
 
-- **Search.** I use PostGIS to find branches within a radius or the visible map area. The directory also accounts for each branch’s regular hours and exceptions.
-- **Ownership.** A business owner’s permissions can change while a transfer awaits approval. The database rechecks both parties in the same transaction before changing ownership.
-- **Testing.** I use concurrent database sessions to test competing updates and GitHub Actions to exercise migrations and recovery.
-- **Progress.** The admin panel connects to a local Supabase environment. The customer and business owner apps have separate Expo workspaces and are still in early development.
+The inner and outer contact radii are 20 mm and 40 mm. Each ball’s center travels on a circle of radius 30 mm. With no slipping, the outer contact point is stationary and the inner contact moves with the inner ring. The center moves at the average of those two surface speeds.
+
+The orbital rate is **120 × 20 ÷ (20 + 40) = 40 rpm**. Each black dot tracks a ball’s own spin, 120 rpm in the opposite direction. The SVG slows everything down by a factor of ten and respects reduced-motion settings.
+
+[Read the SVG source](diagrams/bearing.svg) · The catalog itself uses React, Three.js, GLB models, HDR lighting, and WebGL.
 
 </details>
 
-### RYCSA
+## 02 / How can two phones collect 120 pesos on a 100-peso bill?
 
-*Industrial 3D catalog*
-
-I built a searchable catalog in **React** with a **Three.js** viewer for 66 industrial parts and variants. Buyers can filter the catalog, rotate the selected part, and request a quote for that exact version.
+**Dame un Dulce · Offline delivery and collections**  
+Both drivers saw the same balance before losing signal. One recorded 70 pesos and the other recorded 50. Both entries made sense on their own. How much should the app count when the 70 arrives first?
 
 <details>
-<summary>Model loading, lighting, and WebGL fallback</summary>
+<summary><strong>See what goes into the daily cash total</strong></summary>
 
-Each listing pairs a product photo with a GLB model. The detail view loads the interactive viewer on demand, frames the part, and uses HDR lighting to show its surface. The photo stays available when the browser can’t start WebGL.
+The first 70 leaves a balance of 30. The second entry exceeds that balance, so the app keeps the full 50 available for review and out of the confirmed cash total. Reverse the order and the 50 is counted first. A person reconciles the actual payments.
 
-I also built an animated factory scene with a delivery truck. It respects the visitor’s reduced-motion preference.
+I built local storage with **SQLite on Android** and **IndexedDB on the web**. Drivers scan a store’s QR code, record sales and deliveries, and generate PDF receipts. Excel reports separate the date of a sale from the day the money came in.
+
+The Android edition packages the React interface in a Java WebView and uses Android Keystore for device credentials. Linked devices sync through Supabase and can export encrypted backups.
 
 </details>
 
-### Dame un Dulce
+## 03 / Two phones book the same studio offline
 
-*Offline delivery and collections · Android and web*
-
-Drivers scan store QR codes, record deliveries, and collect partial payments offline. I built the app with **SQLite** on Android and **IndexedDB** on the web so every device can keep a local copy of the route.
+**Plasma Ideas · Android and iPhone**  
+A portrait session starts at 10:00 and lasts an hour. On another phone, a second booking starts at 10:30. Comparing start times alone would miss the collision.
 
 <details>
-<summary>Payment conflicts, daily totals, and backups</summary>
+<summary><strong>How the studio reconciles bookings and payments</strong></summary>
 
-- **Conflicting payments.** If two offline payments together exceed the outstanding balance, the second one to sync goes to review. It stays out of the cash total until someone reconciles it.
-- **Daily close.** A sale made on Monday and paid on Tuesday counts toward Monday’s sales and Tuesday’s cash receipts. The app calculates amounts in cents and preserves the original sale price.
-- **Field reports.** Drivers can generate PDF receipts and export an Excel workbook with separate sheets for the daily summary, visits, payments, and balances.
-- **Local storage.** The Android app uses Android Keystore to protect device credentials. Staff can pair devices by QR code and restore encrypted backups.
+The two sessions overlap by **30 minutes**. During sync, the app flags the conflict so staff can reschedule. When two people edit the same client record, they can compare both versions and reconcile missing payments before discarding either copy.
+
+I separated the state of the job from the state of the bill. A photographer can mark a session as delivered on Friday and still see the unpaid balance on Saturday. The daily close lists sessions held and money collected separately.
+
+Both editions keep a local schedule in **SQLite** and sync with **Supabase**. Android uses a standalone WebView app. The iPhone version uses **React Native and Expo**. I integrated client QR codes, one-time device invitations, PDF receipts, encrypted backups, and device revocation. Revocation blocks future syncs while previously downloaded records can remain on the phone.
 
 </details>
 
-### Foro BUAP
+## 04 / A transfer was valid yesterday. Can it go through today?
 
-*Anonymous university forum*
-
-I used **Next.js and Supabase Auth** to separate student verification from forum participation. Students verify their university email, then post and reply in public or private communities through an anonymous session.
+**Dicon · Local business discovery · In development**  
+I’m building a directory where people can find nearby businesses and contact a branch. One of the hardest parts is deciding who can take ownership of a listing when permissions change halfway through a request.
 
 <details>
-<summary>Session validation and private discussions</summary>
+<summary><strong>What happens if the original owner loses access?</strong></summary>
 
-The server exchanges a verified login for an anonymous session stored in an HTTP-only cookie. It checks the session on protected routes and applies posting limits to the anonymous session. Database functions handle access to private discussions.
+Approval stops. The approval function locks the relevant ownership record and rechecks both parties inside the **PostgreSQL transaction** that would transfer ownership. A failed check leaves the request and existing memberships intact.
+
+I use separate database sessions to test competing changes. Other work includes **PostGIS** searches by radius and map bounds, branch-specific opening hours, row-level security, migration tests, and isolated restore checks with Docker and GitHub Actions.
+
+The **Next.js** admin panel connects to a local Supabase environment. The customer and business apps have separate **Expo** workspaces and are in early development.
 
 </details>
 
-### Plasma Ideas
+## 05 / Can a verified student still be anonymous?
 
-*Offline studio management · Android and iPhone*
-
-I built a shared calendar and payment tracker for a portrait studio with one shooting space. Staff can book sessions and record deposits offline. When phones sync through **Supabase**, the app flags overlapping reservations so staff can reschedule.
+**Foro BUAP · University discussion platform**  
+Students verify their institutional email, then use an anonymous session to publish threads and replies. A valid anonymous session alone doesn’t grant access to a private community.
 
 <details>
-<summary>Booking conflicts, payment history, and device access</summary>
+<summary><strong>Where identity ends and authorization begins</strong></summary>
 
-- **Concurrent edits.** When two people edit the same record, staff can compare both versions and reconcile missing payments before discarding either version.
-- **Delivery and collections.** A delivered session stays in the collections list until the client pays in full. Daily reports distinguish sessions held that day from payments collected that day.
-- **Client records.** Staff can scan a client’s QR code, share a PDF receipt, and archive a client without losing session or payment history. The app tracks delivery status without storing the photos.
-- **Device access.** Each phone has a local PIN. One-time invitations link new devices, and revocation blocks future syncs. The app supports encrypted backups and Excel exports.
-- **Platforms.** Android bundles the interface in a standalone WebView app. The iPhone app uses React Native and Expo. Both keep the schedule in SQLite and sync with Supabase.
+**Supabase Auth** verifies the email. The **Next.js** server exchanges the verified login for an anonymous session and stores its token in an HttpOnly cookie. Protected routes validate the session, posting limits apply to that session, and database functions check access to private discussions.
+
+This separates the email used to sign in from the identity shown on posts. It makes no guarantee about anonymity across external providers or infrastructure logs.
 
 </details>
 
-### Bravo Barber Club
+## 06 / When does a haircut earn a stamp?
 
-*Appointments and digital loyalty · Demo*
-
-My **Express API** connects appointment scheduling and a loyalty card to one customer account. Customers can tap an NFC tag or scan a QR code to book a service and see how close they are to a free haircut.
+**Bravo Barber Club · Booking and loyalty demo**  
+A client can tap an NFC tag or scan a QR code to book an appointment and open their loyalty card. There’s a difference between reserving a chair and paying for a haircut.
 
 <details>
-<summary>Loyalty rules, walk-ins, and administration</summary>
+<summary><strong>How a visit becomes a reward</strong></summary>
 
-- **Appointments.** Staff confirm a paid visit to award a stamp. Booking, cancelling, or missing an appointment earns no credit.
-- **Walk-ins.** A customer can present a short-lived, single-use QR code. Staff confirm the customer before recording the visit or redeeming a reward.
-- **Administration.** The dashboard tracks revenue, appointments, and rewards. The same Express API can run with PGlite locally or PostgreSQL on Supabase.
+Staff confirm a paid visit before a stamp is added. A cancellation or no-show earns nothing. With nine stamps on a ten-stamp card, a paid visit unlocks the reward. A walk-in can present a temporary, single-use QR code instead of a booking.
+
+I built the API with **Node.js, Express, and Zod**. It runs locally with **PGlite** or against PostgreSQL on Supabase. Automated tests cover booking changes, shared accounts, loyalty rules, and mobile browser flows.
 
 </details>
 
-<details>
-<summary><strong>Other projects</strong></summary>
+## Run the cases
 
-- **Remodelaciones Díaz** · I used Python in Blender to generate wall and ceiling models, then animated their assembly in the browser with Three.js and GSAP.
-- **Archivo** · A browser game that teaches role-based and attribute-based access control through six interactive decisions.
-- **Commercial websites** · I built sites for PlasticFacial, Miland Steel Solutions, Plasma Ideas, and Dame un Dulce.
+These are small, independent models of the rules above. [examples.test.mjs](examples.test.mjs) reads the inputs and expected results directly from this table. All data is fictional.
+
+| Case | Input | Expected |
+| --- | --- | --- |
+| Orbit | 20 mm inner, 40 mm outer, 120 rpm | 40 rpm |
+| Payments | 100 MXN due, 70 then 50 | 70 counted, 50 pending |
+| Studio | 10:00–11:00 and 10:30–11:30 | 30 min overlap |
+| Transfer | Owner restricted, recipient active | Blocked |
+| Forum | Valid session, private group, no access | Denied |
+| Loyalty | 9 stamps, paid visit, goal 10 | Reward ready |
+
+<details>
+<summary><strong>Run locally with Node.js 22+ and Git</strong></summary>
+
+```sh
+git clone https://github.com/slvdiaz/slvdiaz.git
+cd slvdiaz
+node --test examples.test.mjs
+```
+
+Try changing the second booking to **11:00–12:00** in your local README. Run the tests again. The studio test will report **0 min overlap**. Update its expected result and rerun.
+
+The runner reads the table as plain text. It uses only Node’s standard library, needs no credentials, and makes no network calls. These examples illustrate individual decisions. They don’t run the private applications or their production test suites.
 
 </details>
 
@@ -127,7 +136,7 @@ My **Express API** connects appointment scheduling and a loyalty card to one cus
 
 **HackerOne** · 54 reports submitted · USD 2,800 in rewards and bonuses
 
-When I investigate an authorization issue, I use accounts I control to check what each account can read or change. I document the observed behavior, the impact I can demonstrate, and any assumptions that still need verification.
+I’m interested in the difference between what an interface shows and what the server actually allows. When I investigate an authorization issue, I use accounts I control to establish what each account can read or change and document the impact I can reproduce.
 
 | Selected reports | Outcome |
 | --- | --- |
@@ -142,6 +151,26 @@ When I investigate an authorization issue, I use accounts I control to check wha
 As of December 2026, the 54 submissions include reports marked Duplicate, Informative, and N/A. The total includes courtesy payments and bonuses for report quality and responsible testing. The outcomes above refer to my own submissions.
 
 I’ve also investigated account recovery, session handling, XSS, CSRF, CORS, Android WebView behavior, and anti-abuse controls. I’ve participated in university Jeopardy-style capture-the-flag competitions.
+
+</details>
+
+## Tools I use
+
+| Area | Tools and experience |
+| --- | --- |
+| Web | TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite |
+| Mobile | React Native, Expo, Java, Android WebView, camera and file integration |
+| Backend | Node.js, Express, Deno, Supabase Edge Functions, REST APIs |
+| Data | SQL, PostgreSQL, PostGIS, SQLite, IndexedDB, transactions and row-level security |
+| 3D | Three.js, React Three Fiber, WebGL, Blender, Python, GSAP |
+| Testing and systems | Playwright, GitHub Actions, Docker, Ubuntu Server, SSH, Azure VMs |
+
+<details>
+<summary><strong>More work in graphics, education, and web development</strong></summary>
+
+- **Remodelaciones Díaz** · I generated wall and ceiling models with Python in Blender, then animated their assembly in the browser with Three.js and GSAP.
+- **Archivo** · I built a game around six access decisions to teach role-based and attribute-based access control.
+- **Commercial websites** · I developed sites for PlasticFacial, Miland Steel Solutions, Plasma Ideas, and Dame un Dulce.
 
 </details>
 
