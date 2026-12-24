@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 336" width="1080" height="336" role="img" aria-labelledby="title">
+  <title id="title">Salvador — Software Developer and Security Researcher</title>
+  <defs>
+    <linearGradient id="base" x2="1" y2=".4">
+      <stop stop-color="#0a1224"/><stop offset="1" stop-color="#151832"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#36468b" stop-opacity=".85"/><stop offset="1" stop-color="#23274d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="top" x2=".9" y2="1">
+      <stop stop-color="#0f7e86"/><stop offset="1" stop-color="#203653"/>
+    </linearGradient>
+    <linearGradient id="mid" x2=".9" y2="1">
+      <stop stop-color="#514991"/><stop offset="1" stop-color="#262451"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#73ffda"/><stop offset=".5" stop-color="#44dacb"/><stop offset="1" stop-color="#56b9fd"/>
+    </linearGradient>
+    <pattern id="mesh" width="88" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 0 88 44M0 44 88 0" stroke="#98aaf1" stroke-opacity=".135" fill="none"/>
+      <circle cx="44" cy="22" r="1.5" fill="#b4c2fa" opacity=".3"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".43" stop-color="white"/></linearGradient>
+    <mask id="fade-in"><rect x="452" width="628" height="336" fill="url(#fade)"/></mask>
+    <clipPath id="frame"><rect width="1080" height="336" rx="26"/></clipPath>
+    <path id="tile" d="M-133 -6 -12 -66Q0 -72 12 -66L133 -6Q145 0 133 6L12 66Q0 72 -12 66L-133 6Q-145 0 -133 -6Z"/>
+    <path id="lip" d="M-139 0V15Q-139 18 -133 21L-12 81Q0 87 12 81L133 21Q139 18 139 15V0"/>
+    <g id="pin"><circle r="9" fill="#141e36" stroke="currentColor" stroke-width="1.8"/><circle r="3.5" fill="currentColor"/></g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1080" height="336" fill="url(#base)"/>
+    <ellipse cx="833" cy="170" rx="353" ry="252" fill="url(#aura)"/>
+    <rect x="452" width="628" height="336" fill="url(#mesh)" mask="url(#fade-in)"/>
+    <g color="#62eed1">
+      <path d="M566 93 643 131 775 65M610 249 713 197M884 100 1006 39H1085M929 212 1002 249H1090" fill="none" stroke="currentColor" stroke-width="2" opacity=".65"/>
+      <use xlink:href="#pin" x="566" y="93"/><use xlink:href="#pin" x="610" y="249"/><use xlink:href="#pin" x="1006" y="39"/><use xlink:href="#pin" x="1002" y="249"/>
+    </g>
+    <g color="#b09aff">
+      <path d="M542 198 586 176H633L805 262M818 309 880 340M962 151 1000 132H1032L1090 103M694 -6 746 20V70" stroke="currentColor" stroke-width="2" opacity=".7" fill="none"/>
+      <use xlink:href="#pin" x="586" y="176"/><use xlink:href="#pin" x="1032" y="132"/><use xlink:href="#pin" x="746" y="20"/>
+    </g>
+    <g transform="translate(831 222)" stroke="#8e89ee" stroke-width="2.4">
+      <use xlink:href="#lip" fill="#181634"/><use xlink:href="#tile" fill="url(#mid)"/>
+      <path d="M-113 21v9m9 -5v9m9 -4v9m9 -5v9" stroke="#c0bcff" stroke-width="3"/>
+    </g>
+    <g transform="translate(831 161)" stroke="#a9afff" stroke-width="2.4">
+      <use xlink:href="#lip" fill="#273064"/><use xlink:href="#tile" fill="#394a8a"/>
+      <path d="M85 31 116 16" stroke="#b2c7ff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(831 99)" stroke="url(#edge)" stroke-width="2.6">
+      <use xlink:href="#lip" fill="#123a50"/><use xlink:href="#tile" fill="url(#top)"/>
+      <use xlink:href="#tile" transform="scale(.87)" fill="none" stroke-width="1.3" opacity=".7"/>
+      <path d="M-38 -14 -66 0 -38 14M38 -14 66 0 38 14M16 -25 -16 25" stroke="#b2fff1" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" fill="none"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="52" y="64" fill="#72eed6" font-family="ui-monospace,monospace" font-size="23" letter-spacing="2">@slvdiaz</text>
+      <text x="48" y="166" font-size="105" font-weight="700" letter-spacing="-4" fill="#f4f8ff">Salvador<tspan fill="#70edd2">.</tspan></text>
+      <text x="52" y="230" fill="#e2e8fb" font-size="39" letter-spacing="-.6">Software Developer</text>
+      <text x="52" y="279" fill="#aaaefc" font-size="39" letter-spacing="-.6">&amp; Security Researcher</text>
+    </g>
+  </g>
+</svg>
